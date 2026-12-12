@@ -43,7 +43,7 @@
       Net.Agora.Signaling.Mac takes its aosl out of the macOS RTC archive, so each Signaling.Mac
       release pairs with one Video.Mac/Voice.Mac line. Move the pins as the pair its release note names.
     -->
-    <NetAgoraSignalingMacVersion>2.3.0.2</NetAgoraSignalingMacVersion>
+    <NetAgoraSignalingMacVersion>2.3.1.1</NetAgoraSignalingMacVersion>
     <NetAgoraChatAndroidVersion>1.4.0.2</NetAgoraChatAndroidVersion>
     <!--
       Ahead of Android's, which is not a mistake: Net.Agora.Chat.iOS 1.4.0.3 and 1.4.0.4 each moved
@@ -82,7 +82,7 @@
       revision counter — it did not exist when the RTC products shipped revision 1.
     -->
     <AgoraSignalingIosVersion>2.2.6</AgoraSignalingIosVersion>
-    <AgoraSignalingBindingRevision>4</AgoraSignalingBindingRevision>
+    <AgoraSignalingBindingRevision>5</AgoraSignalingBindingRevision>
     <!--
       Chat is a third product on a third native line — 1.4.x — with its own revision counter, for
       the same reason Signaling has one.
