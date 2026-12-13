@@ -153,7 +153,7 @@ public sealed partial class AgoraSignalingClient : IAgoraSignalingClient
     private void RaiseMessageReceived(string channelName, string publisher, string? text, byte[]? data) =>
         MessageReceived?.Invoke(this, new AgoraSignalingMessageEventArgs(channelName, publisher, text, data));
 
-    // RTM 2.3.1 uses the same link-state values on Android and macOS.
+    // RTM 2.3.1 uses the same link-state values on Android, iOS and macOS.
     internal static AgoraConnectionState FromLinkState(int state) => state switch
     {
         1 => AgoraConnectionState.Connecting,

@@ -30,7 +30,7 @@
       RTC 4.6.2 also loads against. See each binding repository's signaling-v release notes.
     -->
     <NetAgoraSignalingAndroidVersion>2.3.1.1</NetAgoraSignalingAndroidVersion>
-    <NetAgoraSignalingIosVersion>2.2.6.4</NetAgoraSignalingIosVersion>
+    <NetAgoraSignalingIosVersion>2.3.1.1</NetAgoraSignalingIosVersion>
     <!--
       The native macOS (AppKit) bindings, from sbokatuk/Net.Agora.Mac. Only Video, Voice and
       Signaling have a macOS leg — Agora ships no native macOS SDK for Chat/Whiteboard/Fastboard.
@@ -81,8 +81,8 @@
       Signaling is a different product with its own native version line (2.2.x) and its own
       revision counter — it did not exist when the RTC products shipped revision 1.
     -->
-    <AgoraSignalingIosVersion>2.2.6</AgoraSignalingIosVersion>
-    <AgoraSignalingBindingRevision>5</AgoraSignalingBindingRevision>
+    <AgoraSignalingIosVersion>2.3.1</AgoraSignalingIosVersion>
+    <AgoraSignalingBindingRevision>1</AgoraSignalingBindingRevision>
     <!--
       Chat is a third product on a third native line — 1.4.x — with its own revision counter, for
       the same reason Signaling has one.
