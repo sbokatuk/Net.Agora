@@ -56,7 +56,7 @@
       unlike the RTC pair there is no reason to expect them to meet.
     -->
     <NetAgoraWhiteboardAndroidVersion>2.16.140.1</NetAgoraWhiteboardAndroidVersion>
-    <NetAgoraWhiteboardIosVersion>2.16.152.1</NetAgoraWhiteboardIosVersion>
+    <NetAgoraWhiteboardIosVersion>2.16.153.1</NetAgoraWhiteboardIosVersion>
     <!--
       Fastboard is a release track of its own. On Android it depends on Net.Agora.Whiteboard.Android
       at a minimum version; on iOS it embeds its own copy of the whiteboard. Either way its pins need
@@ -93,7 +93,7 @@
       Whiteboard tracks its iOS line, like every other product here — which for this one means the
       newer of the two.
     -->
-    <AgoraWhiteboardIosVersion>2.16.152</AgoraWhiteboardIosVersion>
+    <AgoraWhiteboardIosVersion>2.16.153</AgoraWhiteboardIosVersion>
     <AgoraWhiteboardBindingRevision>1</AgoraWhiteboardBindingRevision>
     <!--
       Fastboard, likewise: its own native line and its own revision counter.

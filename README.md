@@ -107,7 +107,7 @@ await board.JoinAsync();
 board.SetTool(AgoraWhiteboardTool.Pencil, color: 0xE81123, strokeWidth: 4);
 ```
 
-The Whiteboard façade uses the Android 2.16.140.1 and iOS 2.16.152.1 bindings.
+The Whiteboard façade uses the Android 2.16.140.1 and iOS 2.16.153.1 bindings.
 
 Fastboard is the same board with netless's toolbar already drawn and wired — tools, colours,
 undo/redo, page navigation — for an app that wants a working whiteboard rather than a canvas to
