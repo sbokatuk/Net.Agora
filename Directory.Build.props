@@ -16,9 +16,9 @@
     4.7.0 it is the other way round, on CocoaPods for iOS and macOS but not yet on Maven.
   -->
   <PropertyGroup>
-    <NetAgoraVideoAndroidVersion>4.7.1.1</NetAgoraVideoAndroidVersion>
+    <NetAgoraVideoAndroidVersion>4.7.1.2</NetAgoraVideoAndroidVersion>
     <NetAgoraVideoIosVersion>4.7.0.1</NetAgoraVideoIosVersion>
-    <NetAgoraVoiceAndroidVersion>4.7.1.1</NetAgoraVoiceAndroidVersion>
+    <NetAgoraVoiceAndroidVersion>4.7.1.2</NetAgoraVoiceAndroidVersion>
     <NetAgoraVoiceIosVersion>4.7.0.1</NetAgoraVoiceIosVersion>
     <!--
       Signaling and the RTC products each ship an `aosl`, and all of them land at one path in a

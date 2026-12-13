@@ -134,7 +134,7 @@ iOS). Signaling, Chat and Whiteboard coexist with either, and with each other.
 > `Net.Agora.Video.Mac` or `Net.Agora.Voice.Mac` 4.7.0.1, and `Net.Agora.Signaling.Android` 2.2.6.3 or
 > newer on Android.
 
-The 4.7.0.2 Video and Voice façades reference RTC 4.7.1.1 on Android and RTC 4.7.0.1 on iOS and macOS.
+The 4.7.0.2 Video and Voice façades reference RTC 4.7.1.2 on Android and RTC 4.7.0.1 on iOS and macOS.
 
 ## Status
 
