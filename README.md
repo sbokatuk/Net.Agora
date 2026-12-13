@@ -131,12 +131,12 @@ iOS). Signaling, Chat and Whiteboard coexist with either, and with each other.
 > them land at one path in the app (`lib/<abi>/libaosl.so`, `Frameworks/aosl.framework`) the app
 > keeps a single copy and both products run against it. A copy the RTC engine can't load against
 > surfaced on Android as `RtcEngine.Create()` returning `null` on a device, from a build that
-> reported nothing. Signaling 2.2.6.4 carries the `aosl` that RTC 4.7.0 needs on iOS and macOS,
-> and still works with 4.6.2. If you reference the platform packages directly rather than through
-> these façades, pair them as their release notes say: `Net.Agora.Signaling.iOS` 2.2.6.4 or newer
-> with `Net.Agora.Video.iOS` or `Net.Agora.Voice.iOS` 4.7.0.1, `Net.Agora.Signaling.Mac` 2.3.0.2 with
-> `Net.Agora.Video.Mac` or `Net.Agora.Voice.Mac` 4.7.0.1, and `Net.Agora.Signaling.Android` 2.2.6.3 or
-> newer on Android.
+> reported nothing.
+>
+> Use the Video or Voice binding 4.7.1.2 on Android and 4.7.1.1 on iOS with the Signaling binding 2.3.1.1.
+> On macOS, use Video or Voice 4.7.0.1 with Signaling 2.3.1.1. These combinations use Agora's
+> AOSL 1.3.16. The iOS simulator checks also covered updating RTC and Signaling separately from
+> Video 4.7.0.1 and Signaling 2.2.6.4.
 
 ## Status
 
