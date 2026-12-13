@@ -140,7 +140,7 @@ jobs:
             sdk=$(dotnet --list-sdks | grep "^${major}\." | tail -1 | cut -d' ' -f1)
             ( cd "${dir}" \
               && dotnet new globaljson --sdk-version "${sdk}" --force \
-              && bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios macos android maui-android maui-ios )
+              && bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" ios macos android maui-android maui-ios )
           done
 
       - name: Set up Android SDK platforms
@@ -296,12 +296,12 @@ jobs:
         # the iOS target frameworks from TargetFrameworks when restoring on Linux.
         run: |
           case "${{ matrix.platform }}" in
-            ios*)   bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios android maui-ios maui-android ;;
+            ios*)   bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" ios android maui-ios maui-android ;;
             # The macOS AppKit sample is macos-only (no MAUI head), so only the macos workload is
             # needed — the cross-platform façade it references resolves to its .Mac binding for the
             # net-macos target framework.
-            macos*) dotnet workload install macos ;;
-            *)      dotnet workload install android maui-android ;;
+            macos*) bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" macos ;;
+            *)      bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" android maui-android ;;
           esac
 
       - name: Set up the Android SDK
@@ -410,8 +410,8 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/sdk10"
           ( cd "${RUNNER_TEMP}/sdk10" \
             && dotnet new globaljson --sdk-version "$(dotnet --list-sdks | grep '^10\.' | tail -1 | cut -d' ' -f1)" --force \
-            && bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios )
-          bash "$GITHUB_WORKSPACE/.github/scripts/install-ios-workloads.sh" ios
+            && bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" ios )
+          bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" ios
 
       - name: Download packages
         uses: actions/download-artifact@v4
@@ -478,8 +478,8 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/sdk10"
           ( cd "${RUNNER_TEMP}/sdk10" \
             && dotnet new globaljson --sdk-version "$(dotnet --list-sdks | grep '^10\.' | tail -1 | cut -d' ' -f1)" --force \
-            && dotnet workload install macos )
-          dotnet workload install macos
+            && bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" macos )
+          bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" macos
 
       - name: Download packages
         uses: actions/download-artifact@v4
@@ -571,9 +571,9 @@ jobs:
             mkdir -p "${dir}"
             ( cd "${dir}" \
               && dotnet new globaljson --sdk-version "$(dotnet --list-sdks | grep "^${major}\." | tail -1 | cut -d' ' -f1)" --force \
-              && dotnet workload install android )
+              && bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" android )
           done
-          dotnet workload install android
+          bash "$GITHUB_WORKSPACE/.github/scripts/install-workloads.sh" android
 
       - name: Set up the Android SDK
         uses: android-actions/setup-android@v3
