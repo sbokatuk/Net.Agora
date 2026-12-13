@@ -373,9 +373,7 @@ public static class SmokeTests
         RoomUuid = ChannelId,
         RoomToken = AppId,
         Uid = UserId,
-#if ANDROID
         Region = "eu",
-#endif
         Timeout = JoinTimeout,
     };
 #elif AGORA_WHITEBOARD

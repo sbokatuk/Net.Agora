@@ -21,7 +21,7 @@ public sealed class AgoraFastboardOptions
     public string? Uid { get; set; }
 
     /// <summary>
-    /// The data-centre region, as one of netless's own keys — "cn-hz", "us-sv", "sg", "in-mum", "eu" (Frankfurt on Android),
+    /// The data-centre region, as one of netless's own keys — "cn-hz", "us-sv", "sg", "in-mum", "eu" (Frankfurt),
     /// "gb-lon". Null takes the SDK's default, which is "cn-hz".
     /// </summary>
     public string? Region { get; set; }
