@@ -89,23 +89,9 @@ public sealed partial class AgoraSignalingClient
                 message?.RawData?.ToArray());
         }
 
-#if MACOS
         public override void DidReceiveLinkStateEvent(AgoraRtmClientKit rtmKit, AgoraRtmLinkStateEvent @event) =>
-            owner.RaiseConnectionStateChanged(
-                @event.CurrentState switch
-                {
-                    AgoraRtmLinkState.Connecting => AgoraConnectionState.Connecting,
-                    AgoraRtmLinkState.Connected => AgoraConnectionState.Connected,
-                    AgoraRtmLinkState.Suspended => AgoraConnectionState.Reconnecting,
-                    AgoraRtmLinkState.Failed => AgoraConnectionState.Failed,
-                    _ => AgoraConnectionState.Disconnected,
-                },
-                (int)@event.ReasonCode);
-#else
-        public override void ConnectionChangedToState(
-            AgoraRtmClientKit rtmKit, string channelName, AgoraRtmClientConnectionState state, nint reason) =>
-            owner.RaiseConnectionStateChanged((AgoraConnectionState)(long)state, (int)reason);
-#endif
+            owner.RaiseConnectionStateChanged(FromLinkState((int)@event.CurrentState), (int)@event.ReasonCode);
+
 
         public override void TokenPrivilegeWillExpire(AgoraRtmClientKit rtmKit, string? channel) =>
             owner.RaiseTokenPrivilegeWillExpire();
