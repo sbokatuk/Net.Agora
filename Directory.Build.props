@@ -16,10 +16,10 @@
     4.7.0 it is the other way round, on CocoaPods for iOS and macOS but not yet on Maven.
   -->
   <PropertyGroup>
-    <NetAgoraVideoAndroidVersion>4.6.4.1</NetAgoraVideoAndroidVersion>
-    <NetAgoraVideoIosVersion>4.7.0.1</NetAgoraVideoIosVersion>
-    <NetAgoraVoiceAndroidVersion>4.6.4.1</NetAgoraVoiceAndroidVersion>
-    <NetAgoraVoiceIosVersion>4.7.0.1</NetAgoraVoiceIosVersion>
+    <NetAgoraVideoAndroidVersion>4.7.1.2</NetAgoraVideoAndroidVersion>
+    <NetAgoraVideoIosVersion>4.7.1.1</NetAgoraVideoIosVersion>
+    <NetAgoraVoiceAndroidVersion>4.7.1.2</NetAgoraVoiceAndroidVersion>
+    <NetAgoraVoiceIosVersion>4.7.1.1</NetAgoraVoiceIosVersion>
     <!--
       Signaling and the RTC products each ship an `aosl`, and all of them land at one path in a
       consuming app — lib/<abi>/libaosl.so on Android, Frameworks/aosl.framework on Apple — so the
@@ -74,8 +74,8 @@
       gives the native version on every platform. The global VersionPrefix default is the Video
       line; the Voice projects override it with theirs.
     -->
-    <AgoraVideoIosVersion>4.7.0</AgoraVideoIosVersion>
-    <AgoraVoiceIosVersion>4.7.0</AgoraVoiceIosVersion>
+    <AgoraVideoIosVersion>4.7.1</AgoraVideoIosVersion>
+    <AgoraVoiceIosVersion>4.7.1</AgoraVoiceIosVersion>
     <AgoraBindingRevision>1</AgoraBindingRevision>
     <!--
       Signaling is a different product with its own native version line (2.2.x) and its own
