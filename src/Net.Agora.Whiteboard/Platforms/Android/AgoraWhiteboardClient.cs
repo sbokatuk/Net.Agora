@@ -442,6 +442,13 @@ public sealed partial class AgoraWhiteboardClient
         {
         }
 
+        // The native SDK invokes these Java default methods on the managed peer, including on leave.
+        public void OnIllusionQueuePressure(ActionQueueEvent.Pressure pressure) { }
+
+        public void OnActionQueueError(ActionQueueEvent.Error error) { }
+
+        public void OnActionFrameResult(ActionQueueEvent.FrameResult result) { }
+
         private static AgoraWhiteboardPhase ToPhase(NativeRoomPhase phase)
         {
             if (phase.Equals(NativeRoomPhase.Connecting))
