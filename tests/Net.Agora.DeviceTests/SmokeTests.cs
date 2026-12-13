@@ -270,9 +270,11 @@ public static class SmokeTests
 
     private static async Task CancellationIsDistinctFromTimeout()
     {
+        // Native room teardown can outlive a cancelled .NET task. Isolate that room from the next test.
+        using var board = CreateClient(Options());
         using var cancelSoon = new CancellationTokenSource();
 
-        var join = Client.JoinAsync(cancelSoon.Token);
+        var join = board.JoinAsync(cancelSoon.Token);
         cancelSoon.Cancel();
 
         await ThrowsAsync<OperationCanceledException>(
@@ -301,6 +303,8 @@ public static class SmokeTests
                 () => Client.JoinAsync(),
                 "a join with an unregistered room");
 
+            Assert(!error.Message.Contains("Wait for the current room operation", StringComparison.OrdinalIgnoreCase),
+                "A previous room operation prevented this test from attempting its own join.");
             Report($"failed after {(DateTimeOffset.UtcNow - started).TotalSeconds:0.0}s: {error.Message}");
         }
         finally
@@ -369,6 +373,9 @@ public static class SmokeTests
         RoomUuid = ChannelId,
         RoomToken = AppId,
         Uid = UserId,
+#if ANDROID
+        Region = "eu",
+#endif
         Timeout = JoinTimeout,
     };
 #elif AGORA_WHITEBOARD

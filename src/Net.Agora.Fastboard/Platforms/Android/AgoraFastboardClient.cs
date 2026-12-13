@@ -3,6 +3,7 @@ using Agora.Fastboard.Extension;
 using Agora.Fastboard.Model;
 using Android.OS;
 
+using ActionQueueEvent = Agora.Whiteboard.Domain.ActionQueueEvent;
 using NativeFastboard = Agora.Fastboard.Fastboard;
 using NativeRoomPhase = Agora.Whiteboard.Domain.RoomPhase;
 
@@ -137,7 +138,10 @@ public sealed partial class AgoraFastboardClient
         "us-sv" => FastRegion.UsSv!,
         "sg" => FastRegion.Sg!,
         "in-mum" => FastRegion.InMum!,
+        "eu" => FastRegion.Eu!,
+#pragma warning disable CS0618 // Existing London rooms still require their original region.
         "gb-lon" => FastRegion.GbLon!,
+#pragma warning restore CS0618
         _ => FastRegion.CnHz!,
     };
 
@@ -216,6 +220,14 @@ public sealed partial class AgoraFastboardClient
 
             owner.RaisePhaseChanged(ToPhase(phase));
         }
+
+        // Fastboard sends upload queue events during normal room operation, including disconnect.
+        // The façade exposes room state and lifecycle events. It does not expose queue telemetry.
+        public void OnIllusionQueuePressure(ActionQueueEvent.Pressure pressure) { }
+
+        public void OnActionQueueError(ActionQueueEvent.Error error) { }
+
+        public void OnActionFrameResult(ActionQueueEvent.FrameResult result) { }
 
         public void OnFastStyleChanged(FastStyle? style)
         {
