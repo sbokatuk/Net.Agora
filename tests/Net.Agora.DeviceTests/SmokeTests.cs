@@ -8,6 +8,9 @@ using AgoraClientException = Net.Agora.Fastboard.AgoraFastboardException;
 using AgoraClientOptions = Net.Agora.Fastboard.AgoraFastboardOptions;
 #elif AGORA_WHITEBOARD
 using Net.Agora.Whiteboard;
+#if ANDROID
+using Android.Runtime;
+#endif
 using AgoraClient = Net.Agora.Whiteboard.AgoraWhiteboardClient;
 using AgoraClientException = Net.Agora.Whiteboard.AgoraWhiteboardException;
 using AgoraClientOptions = Net.Agora.Whiteboard.AgoraWhiteboardOptions;
@@ -141,6 +144,7 @@ public static class SmokeTests
         new("disposes cleanly", DisposesCleanly),
 #if ANDROID
         new("the SDK still keeps the board hand-over record the client clears", HandoverRecordIsWhereTheClientLooks),
+        new("a join keeps the live hand-over owner and forgets released and collected owners", HandoverKeepsOnlyLiveBoards),
 #endif
         new("live: a stroke is an undo step, and Undo and Redo take it off the board and back", UndoAndRedoChangeTheScene),
         new("live: a read-only join gets its undo history once writing is granted", ReadOnlyJoinGetsHistoryWhenWritable),
@@ -605,6 +609,60 @@ public static class SmokeTests
         Assert(
             raw.Type.IsAssignableFrom(Java.Lang.Class.FromType(typeof(global::Agora.Whiteboard.WhiteboardView))),
             $"LifecycleHost.raw is a {raw.Type.Name}, which can't hold the board view.");
+    }
+
+    private static async Task HandoverKeepsOnlyLiveBoards()
+    {
+        var context = AndroidContext ?? throw new InvalidOperationException("SmokeTests.AndroidContext was not set.");
+        using var releasedBoard = new global::Agora.Whiteboard.WhiteboardView(context);
+        using var activeBoard = new global::Agora.Whiteboard.WhiteboardView(context);
+        var lifecycle = Java.Lang.Class.FromType(typeof(global::Agora.Whiteboard.WhiteboardView)).GetDeclaredField("lifecycle");
+        lifecycle.Accessible = true;
+        var ownersField = lifecycle.Type.GetDeclaredField("owners");
+        ownersField.Accessible = true;
+        var owners = ownersField.Get(null)!.JavaCast<Java.Util.IMap>()!;
+
+        using (var releasedClient = new AgoraClient(Options(), releasedBoard, context))
+        {
+            await StartAndCancelJoin(releasedClient);
+        }
+
+        using var activeClient = new AgoraClient(Options(), activeBoard, context);
+        using var activeKey = new Java.Lang.String("handover-test-active");
+        using var releasedKey = new Java.Lang.String("handover-test-released");
+        using var collectedKey = new Java.Lang.String("handover-test-collected");
+        using var active = new Java.Lang.Ref.WeakReference(lifecycle.Get(activeBoard)!);
+        using var released = new Java.Lang.Ref.WeakReference(lifecycle.Get(releasedBoard)!);
+        using var collected = new Java.Lang.Ref.WeakReference(lifecycle.Get(activeBoard)!);
+        collected.Clear();
+
+        try
+        {
+            owners.Put(activeKey, active);
+            owners.Put(releasedKey, released);
+            owners.Put(collectedKey, collected);
+            await StartAndCancelJoin(activeClient);
+            Assert(owners.ContainsKey(activeKey), "The join removed the live owner.");
+            Assert(!owners.ContainsKey(releasedKey), "The join kept the released owner's weak reference.");
+            Assert(!owners.ContainsKey(collectedKey), "The join kept a cleared weak reference.");
+        }
+        finally
+        {
+            owners.Remove(activeKey);
+            owners.Remove(releasedKey);
+            owners.Remove(collectedKey);
+            activeClient.Dispose();
+            activeBoard.Destroy();
+            releasedBoard.Destroy();
+        }
+
+        static async Task StartAndCancelJoin(AgoraClient client)
+        {
+            using var cancel = new CancellationTokenSource();
+            var join = client.JoinAsync(cancel.Token);
+            cancel.Cancel();
+            await ThrowsAsync<OperationCanceledException>(() => join, "a hand-over check cancelled after starting a join");
+        }
     }
 
     private static Task JoinThatCompletesAfterDisposeLeaves() => JoinThatCompletesAfterDisposeLeavesAsync(fromAnotherThread: false);
