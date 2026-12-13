@@ -238,10 +238,10 @@ public sealed partial class AgoraWhiteboardClient
     /// <remarks>
     /// Since 2.16.134 the SDK keeps, for the whole process, which board last joined each App
     /// Identifier, room and user, in a static map on its internal <c>LifecycleHost</c>. A join for
-    /// that user on another board first asks the old board's page to leave, and fails if it
-    /// doesn't. Only a successful leave takes a board out of the map. <c>Room.disconnect()</c>
-    /// doesn't, and neither does destroying the view. A failed leave is kept, so every later join
-    /// for that user fails the same way until the process ends. Measured on an emulator:
+    /// that user on another board first asks the old board's page to leave. The SDK can wait up to
+    /// 20 seconds for that hand-over, longer than the client's configured join timeout.
+    /// <c>Room.disconnect()</c> does not remove a board from the map. On earlier SDK versions,
+    /// a failed leave prevented later joins for that user. Measured on an emulator:
     /// <list type="bullet">
     /// <item>A board whose view was destroyed fails with <c>StaleScope</c> straight away: its page
     /// is gone.</item>
@@ -334,9 +334,11 @@ public sealed partial class AgoraWhiteboardClient
 
                 while (iterator?.HasNext == true)
                 {
-                    var host = iterator.Next();
+                    var owner = iterator.Next();
+                    // The SDK now holds owners weakly. A collected owner has no board to hand over.
+                    var host = owner is Java.Lang.Ref.Reference reference ? reference.Get() : owner;
 
-                    if (host is not null && (native.Invalid.GetBoolean(host) || WasReleased(native.Board.Get(host))))
+                    if (host is null || native.Invalid.GetBoolean(host) || WasReleased(native.Board.Get(host)))
                     {
                         iterator.Remove();
                     }
@@ -441,6 +443,13 @@ public sealed partial class AgoraWhiteboardClient
         public void OnRoomStateChanged(RoomState? state)
         {
         }
+
+        // The native SDK invokes these Java default methods on the managed peer, including on leave.
+        public void OnIllusionQueuePressure(ActionQueueEvent.Pressure pressure) { }
+
+        public void OnActionQueueError(ActionQueueEvent.Error error) { }
+
+        public void OnActionFrameResult(ActionQueueEvent.FrameResult result) { }
 
         private static AgoraWhiteboardPhase ToPhase(NativeRoomPhase phase)
         {
