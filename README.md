@@ -120,6 +120,8 @@ var board = Board.CreateClient(new AgoraFastboardOptions { /* the same four iden
 await board.JoinAsync();     // the toolbar comes up with it
 ```
 
+The Fastboard façade uses the Android 1.8.4.1 and iOS 1.4.6.1 bindings.
+
 Pick one RTC product per app: Video already carries the full audio surface, and the two RTC
 products' native artifacts collide (same Java classes on Android, same `AgoraRtcKit` framework on
 iOS). Signaling, Chat and Whiteboard coexist with either, and with each other.

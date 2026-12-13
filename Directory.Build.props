@@ -62,7 +62,7 @@
       at a minimum version; on iOS it embeds its own copy of the whiteboard. Either way its pins need
       not follow the whiteboard ones.
     -->
-    <NetAgoraFastboardAndroidVersion>1.8.2.1</NetAgoraFastboardAndroidVersion>
+    <NetAgoraFastboardAndroidVersion>1.8.4.1</NetAgoraFastboardAndroidVersion>
     <NetAgoraFastboardIosVersion>1.4.6.1</NetAgoraFastboardIosVersion>
 
     <!--
@@ -99,7 +99,7 @@
       Fastboard, likewise: its own native line and its own revision counter.
     -->
     <AgoraFastboardIosVersion>1.4.6</AgoraFastboardIosVersion>
-    <AgoraFastboardBindingRevision>1</AgoraFastboardBindingRevision>
+    <AgoraFastboardBindingRevision>2</AgoraFastboardBindingRevision>
     <VersionPrefix>$(AgoraVideoIosVersion).$(AgoraBindingRevision)</VersionPrefix>
   </PropertyGroup>
 
