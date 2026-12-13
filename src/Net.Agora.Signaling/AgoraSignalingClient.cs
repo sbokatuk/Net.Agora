@@ -153,6 +153,16 @@ public sealed partial class AgoraSignalingClient : IAgoraSignalingClient
     private void RaiseMessageReceived(string channelName, string publisher, string? text, byte[]? data) =>
         MessageReceived?.Invoke(this, new AgoraSignalingMessageEventArgs(channelName, publisher, text, data));
 
+    // RTM 2.3.1 uses the same link-state values on Android and macOS.
+    internal static AgoraConnectionState FromLinkState(int state) => state switch
+    {
+        1 => AgoraConnectionState.Connecting,
+        2 => AgoraConnectionState.Connected,
+        4 => AgoraConnectionState.Reconnecting,
+        5 => AgoraConnectionState.Failed,
+        _ => AgoraConnectionState.Disconnected,
+    };
+
     private void RaiseConnectionStateChanged(AgoraConnectionState state, int reason) =>
         ConnectionStateChanged?.Invoke(this, new AgoraConnectionStateEventArgs(state, reason));
 

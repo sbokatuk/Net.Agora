@@ -46,7 +46,7 @@ public sealed partial class AgoraSignalingClient
 
     private void DisposeCore()
     {
-        RtmClient.Release();
+        _client.Release();
     }
 
     private static AgoraSignalingException ToException(ErrorInfo? errorInfo, string fallback)
@@ -109,17 +109,14 @@ public sealed partial class AgoraSignalingClient
             owner.RaiseMessageReceived(channelName, e.PublisherId ?? "", text, raw);
         }
 
-        public void OnConnectionStateChanged(
-            string? channelName, RtmConstants.RtmConnectionState? state, RtmConstants.RtmConnectionChangeReason? reason)
+        public void OnLinkStateEvent(LinkStateEvent? state)
         {
-            if (state is null)
-            {
+            if (state?.CurrentState is not { } current)
                 return;
-            }
 
             owner.RaiseConnectionStateChanged(
-                (AgoraConnectionState)RtmConstants.RtmConnectionState.GetValue(state),
-                reason is null ? 0 : RtmConstants.RtmConnectionChangeReason.GetValue(reason));
+                FromLinkState(RtmConstants.RtmLinkState.GetValue(current)),
+                state.ReasonCode is { } reason ? RtmConstants.RtmLinkStateChangeReason.GetValue(reason) : 0);
         }
 
         public void OnTokenPrivilegeWillExpire(string? channelName) =>
